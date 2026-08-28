@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RKN Solution | Networking & Data Center Store</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:#f5f7fb;color:#172033}
+header{background:#0b1630;color:white;position:sticky;top:0;z-index:10;box-shadow:0 2px 12px #0002}
+.nav{max-width:1150px;margin:auto;padding:16px;display:flex;align-items:center;gap:20px;justify-content:space-between}
+.logo{font-size:25px;font-weight:800}.logo span{color:#31b7ff}
+nav a{color:white;text-decoration:none;margin:0 8px;font-size:14px}
+.cartbtn{background:#31b7ff;border:0;border-radius:10px;padding:11px 15px;font-weight:bold;cursor:pointer}
+.hero{background:linear-gradient(120deg,#0b1630,#123b68);color:white;padding:70px 18px}
+.hero-inner{max-width:1150px;margin:auto}.hero h1{font-size:44px;margin:0 0 14px}.hero p{font-size:18px;max-width:650px;color:#dce9f8}
+.btn{display:inline-block;padding:13px 20px;border-radius:9px;background:#31b7ff;color:#06203b;text-decoration:none;font-weight:bold;border:0;cursor:pointer}
+.section{max-width:1150px;margin:38px auto;padding:0 16px}.section h2{font-size:28px}
+.search{width:100%;padding:14px;border:1px solid #d5dce8;border-radius:10px;margin:10px 0 22px;font-size:16px}
+.cats{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:24px}.cat{border:1px solid #ccd5e2;background:white;padding:9px 14px;border-radius:20px;cursor:pointer}.cat.active{background:#0b1630;color:white}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.card{background:white;border-radius:14px;padding:18px;box-shadow:0 5px 20px #17203312}.pic{height:150px;border-radius:10px;background:#eaf3fb;display:flex;align-items:center;justify-content:center;font-size:55px}.card h3{margin:14px 0 7px}.price{font-weight:800;font-size:20px;color:#0b6ea8}.card button{width:100%;margin-top:12px}
+.features{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.feature{background:white;padding:24px;border-radius:14px}
+footer{background:#0b1630;color:#dbe7f5;padding:35px 18px;margin-top:50px}.footer-inner{max-width:1150px;margin:auto}
+.drawer{position:fixed;right:-430px;top:0;width:min(430px,100%);height:100%;background:white;z-index:20;transition:.3s;box-shadow:-5px 0 20px #0003;padding:22px;overflow:auto}.drawer.open{right:0}
+.overlay{display:none;position:fixed;inset:0;background:#0007;z-index:19}.overlay.show{display:block}
+.close{float:right;background:none;border:0;font-size:25px;cursor:pointer}.cart-item{display:flex;gap:12px;border-bottom:1px solid #eee;padding:14px 0}.cart-item small{display:block;color:#667}.qty button{padding:4px 8px}.checkout{margin-top:20px}.checkout input,.checkout textarea{width:100%;padding:12px;margin:7px 0;border:1px solid #ccd5e2;border-radius:8px}.notice{padding:12px;background:#eaf8ef;color:#176b35;border-radius:8px;display:none;margin-bottom:10px}
+@media(max-width:850px){.grid{grid-template-columns:repeat(2,1fr)}.hero h1{font-size:34px}.features{grid-template-columns:1fr}}
+@media(max-width:550px){nav{display:none}.grid{grid-template-columns:1fr}.hero{padding:48px 16px}}
+</style>
+</head>
+<body>
+<header>
+<div class="nav">
+<div class="logo">RKN <span>Solution</span></div>
+<nav><a href="#home">Home</a><a href="#products">Products</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
+<button class="cartbtn" onclick="openCart()">🛒 Cart (<span id="count">0</span>)</button>
+</div>
+</header>
+
+<section class="hero" id="home"><div class="hero-inner">
+<h1>Networking & Data Center Solutions</h1>
+<p>Quality networking components for businesses, IT professionals and data centers. Shop Patch Cords, SFP Modules, Patch Panels and more.</p>
+<a class="btn" href="#products">Shop Products</a>
+</div></section>
+
+<section class="section" id="products">
+<h2>Our Products</h2>
+<input id="search" class="search" placeholder="🔎 Search products..." oninput="render()">
+<div class="cats" id="cats"></div>
+<div class="grid" id="productsGrid"></div>
+</section>
+
+<section class="section" id="about">
+<h2>Why RKN Solution?</h2>
+<div class="features">
+<div class="feature"><h3>🚚 Reliable Supply</h3><p>Networking and data-center components for your business needs.</p></div>
+<div class="feature"><h3>📱 Easy Ordering</h3><p>Order directly through the website or WhatsApp.</p></div>
+<div class="feature"><h3>💬 Customer Support</h3><p>Contact RKN Solution for product information and quotations.</p></div>
+</div>
+</section>
+
+<footer id="contact"><div class="footer-inner">
+<h2>RKN Solution</h2><p>Networking & Data Center Components</p>
+<p>📞 WhatsApp: <strong>+92 XXX XXXXXXX</strong></p>
+<p>© 2026 RKN Solution. All rights reserved.</p>
+</div></footer>
+
+<div class="overlay" id="overlay" onclick="closeCart()"></div>
+<aside class="drawer" id="drawer">
+<button class="close" onclick="closeCart()">×</button><h2>🛒 Your Cart</h2>
+<div id="cartItems"></div><h3>Total: <span id="total">Rs. 0</span></h3>
+<div class="checkout">
+<h3>Checkout</h3><div class="notice" id="success"></div>
+<input id="name" placeholder="Customer Name">
+<input id="phone" placeholder="Phone / WhatsApp">
+<textarea id="address" rows="3" placeholder="Delivery Address"></textarea>
+<button class="btn" style="width:100%" onclick="placeOrder()">Place Order</button>
+</div>
+</aside>
+
+<script>
+const products=[
+{id:1,name:"Cat6 Patch Cord",cat:"Patch Cords",price:650,icon:"🔌"},
+{id:2,name:"Cat6A Patch Cord",cat:"Patch Cords",price:950,icon:"🔌"},
+{id:3,name:"SFP 1.25G Module",cat:"SFP",price:2800,icon:"📡"},
+{id:4,name:"SFP+ 10G Module",cat:"SFP",price:4500,icon:"📡"},
+{id:5,name:"24 Port Patch Panel",cat:"Patch Panels",price:5200,icon:"🗄️"},
+{id:6,name:"48 Port Patch Panel",cat:"Patch Panels",price:8500,icon:"🗄️"},
+{id:7,name:"Fiber Optic Patch Cord",cat:"Fiber",price:1200,icon:"🌐"},
+{id:8,name:"Fiber Adapter",cat:"Fiber",price:700,icon:"🔗"}
+];
+let cart=JSON.parse(localStorage.getItem("rknCart")||"[]"), category="All";
+function money(n){return "Rs. "+n.toLocaleString("en-PK")}
+function renderCats(){let cats=["All",...new Set(products.map(p=>p.cat))];document.getElementById("cats").innerHTML=cats.map(c=>`<button class="cat ${category===c?"active":""}" onclick="category='${c}';render()">${c}</button>`).join("")}
+function render(){
+renderCats();let q=document.getElementById("search").value.toLowerCase();
+let list=products.filter(p=>(category==="All"||p.cat===category)&&p.name.toLowerCase().includes(q));
+document.getElementById("productsGrid").innerHTML=list.map(p=>`<div class="card"><div class="pic">${p.icon}</div><h3>${p.name}</h3><small>${p.cat}</small><p class="price">${money(p.price)}</p><button class="btn" onclick="add(${p.id})">Add to Cart</button></div>`).join("");
+updateCart();
+}
+function add(id){let x=cart.find(i=>i.id===id);x?x.qty++:cart.push({id,qty:1});save();openCart()}
+function save(){localStorage.setItem("rknCart",JSON.stringify(cart));updateCart()}
+function updateCart(){
+document.getElementById("count").textContent=cart.reduce((s,i)=>s+i.qty,0);
+document.getElementById("cartItems").innerHTML=cart.length?cart.map(i=>{let p=products.find(x=>x.id===i.id);return `<div class="cart-item"><div style="font-size:30px">${p.icon}</div><div style="flex:1"><b>${p.name}</b><small>${money(p.price)} each</small><div class="qty"><button onclick="change(${p.id},-1)">−</button> ${i.qty} <button onclick="change(${p.id},1)">+</button> <button onclick="removeItem(${p.id})">Remove</button></div></div></div>`}).join(""):"<p>Your cart is empty.</p>";
+let t=cart.reduce((s,i)=>s+products.find(p=>p.id===i.id).price*i.qty,0);document.getElementById("total").textContent=money(t)
+}
+function change(id,n){let x=cart.find(i=>i.id===id);x.qty+=n;if(x.qty<=0)cart=cart.filter(i=>i.id!==id);save();render()}
+function removeItem(id){cart=cart.filter(i=>i.id!==id);save();render()}
+function openCart(){document.getElementById("drawer").classList.add("open");document.getElementById("overlay").classList.add("show");updateCart()}
+function closeCart(){document.getElementById("drawer").classList.remove("open");document.getElementById("overlay").classList.remove("show")}
+function placeOrder(){
+if(!cart.length)return alert("Your cart is empty.");
+let name=document.getElementById("name").value.trim(),phone=document.getElementById("phone").value.trim(),address=document.getElementById("address").value.trim();
+if(!name||!phone||!address)return alert("Please fill in name, phone and address.");
+let lines=cart.map(i=>{let p=products.find(x=>x.id===i.id);return `${p.name} x ${i.qty} = ${money(p.price*i.qty)}`}).join("%0A");
+let total=cart.reduce((s,i)=>s+products.find(p=>p.id===i.id).price*i.qty,0);
+let msg=`New Order - RKN Solution%0A%0ACustomer: ${encodeURIComponent(name)}%0APhone: ${encodeURIComponent(phone)}%0AAddress: ${encodeURIComponent(address)}%0A%0A${lines}%0A%0ATotal: ${money(total)}`;
+document.getElementById("success").style.display="block";document.getElementById("success").innerHTML="Order details ready. Connect your WhatsApp number in the code to send it.";
+window.open("https://wa.me/92XXXXXXXXXX?text="+msg,"_blank");
+}
+render();
+</script>
+</body>
+</html>
